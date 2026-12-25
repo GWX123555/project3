@@ -24,7 +24,7 @@ class BlogRequirementsTests(TestCase):
         """P2: a visitor can meet the author and read every post without signing in."""
         response = self.client.get(reverse('blogs:index'))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Hello, I am Your Name')
+        self.assertContains(response, 'Hello, I am Guo Wenxin')
         self.assertContains(response, 'First post')
         self.assertContains(response, 'Second post')
         self.assertContains(response, self.post1.date_added.strftime('%Y-%m-%d'))
