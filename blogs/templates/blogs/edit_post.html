@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+{% block title %}Edit {{ post.title }}{% endblock %}
+{% block content %}
+
+<section class="card">
+  <h1>Edit post</h1>
+  <p class="meta">Editing "{{ post.title }}" ({{ post.date_added|date:"Y-m-d H:i" }})</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Save changes</button>
+  </form>
+  <div class="actions"><a href="{% url 'blogs:index' %}">Cancel</a></div>
+</section>
+
+{% endblock %}

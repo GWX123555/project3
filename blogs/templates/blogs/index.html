@@ -1,0 +1,33 @@
+{% extends 'blogs/base.html' %}
+{% block title %}Home · Personal Blog{% endblock %}
+{% block content %}
+
+<section class="card">
+  <h1>Hello, I am Guo Wenxin (郭文欣)</h1>
+  <p>I write about Python programming, Django web development, and what I learn while building projects.</p>
+</section>
+
+<section class="card">
+  <h2>All posts</h2>
+  <p class="meta">Every post is public — no sign-in needed to read.</p>
+  {% if posts %}
+    <ul>
+      {% for post in posts %}
+        <li style="margin: 18px 0;">
+          <a href="{% url 'blogs:post_detail' post.id %}" style="font-size: 16px; font-weight: 500;">{{ post.title }}</a>
+          <div class="meta">{{ post.date_added|date:"Y-m-d H:i" }} · by {{ post.owner.username }}</div>
+          <div class="actions">
+            <a href="{% url 'blogs:post_detail' post.id %}">Read full text</a>
+            {% if user == post.owner %}
+              <a href="{% url 'blogs:edit_post' post.id %}">Edit</a>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+</section>
+
+{% endblock %}
